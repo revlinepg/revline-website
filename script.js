@@ -1,3 +1,10 @@
+if (location.hostname === "www.revlinepg.com" && !document.querySelector('script[src="/_vercel/insights/script.js"]')) {
+  const analytics = document.createElement("script");
+  analytics.src = "/_vercel/insights/script.js";
+  analytics.defer = true;
+  document.head.appendChild(analytics);
+}
+
 (function () {
   "use strict";
 
