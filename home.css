@@ -1,0 +1,179 @@
+/* Homepage-only visual system; shared pages keep their existing styles. */
+.home-page {
+  --home-border: #292b30;
+  --home-panel: #121316;
+  --home-accent: #ff4b50;
+  background: #0b0c0e;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.home-page main, .home-page .site-header {
+  width: min(1240px, calc(100% - 48px));
+}
+.home-page .site-header { min-height: 82px; }
+.home-page .logo { width: 184px; }
+.home-page .site-nav {
+  background: rgba(11,12,14,.96);
+  border-color: var(--home-border);
+}
+.home-page .site-nav ul { min-height: 44px; gap: clamp(18px,5vw,62px); }
+.home-page .site-nav a { padding: 11px 0; font-size: .88rem; }
+.home-page .button { border-radius: 7px; font-size: .9rem; }
+.home-page .button-primary { background: #c90a15; }
+.home-page .button-primary:hover { background: #e50914; }
+.home-page .eyebrow { color: var(--home-accent); letter-spacing: .14em; }
+.home-page .hero {
+  margin: 24px 0 18px;
+  min-height: 0;
+  padding: 0;
+  grid-template-columns: minmax(0,1.06fr) minmax(0,1fr);
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--home-border);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 5% 0%, #251519, transparent 48%), #141518;
+}
+.home-page .hero-copy { padding: clamp(28px,4vw,62px); align-self: center; min-width: 0; }
+.home-page .hero-kicker-dot {
+  display: inline-block; width: 7px; height: 7px; margin-right: 5px;
+  background: var(--home-accent); border-radius: 50%; vertical-align: 2px;
+}
+.home-page .hero h1 {
+  font-size: clamp(2.3rem,4.2vw,4.25rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+  text-transform: none;
+  margin: 18px 0 20px;
+}
+.home-page .hero h1 span { color: var(--home-accent); }
+.home-page .hero-intro { font-size: clamp(.95rem,1.25vw,1.12rem); line-height: 1.65; margin-bottom: 23px; max-width: 43ch; }
+.home-page .hero-actions { gap: 10px; }
+.home-page .callback-hero-link { font-size: .82rem; margin-top: 15px; }
+.home-page .callback-hero-link a { color: #d9d9dd; }
+.home-page .trust-row {
+  margin-top: 24px; padding-top: 17px; gap: 12px 20px;
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  font-size: .72rem; line-height: 1.35;
+}
+.home-page .trust-row strong { font-size: .95rem; }
+.home-page .hero-media {
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #20232a;
+}
+.home-page .hero-media img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; min-height: 0;
+  object-fit: cover; object-position: 52% center;
+  border-radius: 0; box-shadow: none;
+  filter: saturate(.85) contrast(1.04) brightness(.91);
+}
+.home-page .hero-media::before { display: none; }
+.home-page .hero-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg,rgba(0,0,0,.6),transparent 42%), linear-gradient(90deg,rgba(15,16,19,.25),transparent 23%);
+}
+.home-page .hero-badge {
+  z-index: 1; right: 18px; left: auto; bottom: 19px;
+  padding: 11px 14px; border: 1px solid #ffffff45;
+  background: #17181be6; color: #fff; border-radius: 6px;
+  font-size: .69rem; letter-spacing: .07em;
+  backdrop-filter: blur(10px);
+}
+.home-page .hero-badge i { color: var(--home-accent); }
+.home-page .credentials {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px; padding: 0 0 24px;
+}
+.home-page .credential {
+  background: var(--home-panel); border-color: var(--home-border);
+  padding: 17px; gap: 12px; border-radius: 11px;
+}
+.home-page .credential-icon {
+  width: 42px; height: 42px; font-size: 1.05rem;
+  color: var(--home-accent); border-radius: 8px;
+}
+.home-page .credential-label { font-size: .6rem; letter-spacing: .1em; }
+.home-page .credential h2 { font-size: clamp(.98rem,1.6vw,1.3rem); }
+.home-page .credential p:last-child { font-size: .75rem; line-height: 1.4; }
+.home-page .home-review-proof { text-decoration: none; transition: border-color 180ms; }
+.home-page .home-review-proof:hover, .home-page .home-review-proof:focus-visible { border-color: var(--home-accent); }
+.home-page .home-review-proof p i { color: var(--home-accent); margin-left: 3px; }
+.home-page .section { padding: clamp(38px,6vw,75px) 0; }
+.home-page .section h2 { font-size: clamp(1.9rem,3.7vw,3.1rem); color: #f7f7f8; line-height: 1.07; letter-spacing: -.035em; }
+.home-page .section-heading { margin-bottom: 27px; }
+.home-page .section-heading > p:last-child { margin-bottom: 0; }
+.home-page .section + .section, .home-page .local-intro { border-color: var(--home-border); }
+.home-page .local-intro { gap: clamp(25px,5vw,70px); }
+.home-page .local-intro h2 { font-size: clamp(1.65rem,2.9vw,2.5rem); }
+.home-page .local-intro-copy > p { font-size: .98rem; margin-bottom: 18px; }
+.home-page .service-grid { gap: 12px; }
+.home-page .service-card {
+  display: flex; flex-direction: column;
+  min-height: 215px; padding: clamp(18px,2.5vw,28px);
+  background: var(--home-panel); border-color: var(--home-border); border-radius: 12px;
+}
+.home-page .service-card:hover, .home-page .service-card:focus-within { border-color: var(--home-accent); }
+.home-page .service-card > i {
+  display: grid; place-items: center; width: 45px; height: 45px;
+  margin-bottom: 20px; border: 1px solid #663137; border-radius: 9px;
+  color: var(--home-accent); background: #28191c; font-size: 1.15rem;
+}
+.home-page .service-card h3 { font-size: 1.12rem; }
+.home-page .service-card p { color: #bcbcc3; }
+.home-page .service-card-link { margin-top: auto; }
+.home-page .service-card-link i, .home-page .text-link i { color: var(--home-accent); }
+.home-page .callback-panel {
+  background: radial-gradient(ellipse at 0 0,#31191d,transparent 55%), var(--home-panel);
+  border-color: #3d3033; border-radius: 14px;
+}
+.home-page .callback-form input:not(.honeypot), .home-page .callback-form select {
+  border-color: #404147; background: #0c0d10;
+}
+.home-page .callback-form input:focus, .home-page .callback-form select:focus { border-color: var(--home-accent); }
+.home-page .work-grid figure { border-radius: 10px; }
+.home-page .why-points div, .home-page .appearance-service { background: var(--home-panel); border-color: var(--home-border); }
+.home-page .final-cta { background: linear-gradient(115deg,#b40812,#9e1019); border: 1px solid #e34349; border-radius: 14px; }
+.home-page a:focus-visible, .home-page button:focus-visible, .home-page summary:focus-visible {
+  outline: 2px solid #fff; outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .home-page .hero-copy { padding: 28px; }
+  .home-page .credentials { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .home-page .credential { padding: 13px; grid-template-columns: 1fr; gap: 8px; }
+  .home-page .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .home-page main, .home-page .site-header { width: calc(100% - 28px); }
+  .home-page .site-header { min-height: 66px; gap: 10px; }
+  .home-page .logo { width: 150px; }
+  .home-page .header-actions { gap: 7px; }
+  .home-page .site-nav ul { gap: clamp(8px,3.2vw,24px); min-height: 44px; }
+  .home-page .site-nav a { font-size: clamp(.68rem,2.5vw,.85rem); padding: 11px 0; }
+  .home-page .hero { grid-template-columns: minmax(0,1fr); margin-top: 14px; }
+  .home-page .hero-copy { padding: 25px 20px 21px; }
+  .home-page .hero h1 { font-size: clamp(2.3rem,8.7vw,3.5rem); }
+  .home-page .hero-media { min-height: 0; aspect-ratio: 16/10; }
+  .home-page .hero-badge { left: auto; right: 10px; bottom: 10px; }
+  .home-page .trust-row { margin-top: 20px; }
+  .home-page .credentials { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .home-page .credential { grid-template-columns: auto minmax(0,1fr); padding: 12px; }
+  .home-page .credential h2 { font-size: 1.1rem; }
+  .home-page .service-grid { grid-template-columns: minmax(0,1fr); }
+  .home-page .service-card { min-height: 0; }
+  .home-page .section-heading { margin-bottom: 20px; }
+  .home-page .callback-panel { padding: 19px; }
+}
+@media (max-width: 370px) {
+  .home-page .hero-actions .button { width: 100%; }
+  .home-page .hero-copy { padding-inline: 16px; }
+  .home-page .site-nav ul { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-review-proof { transition: none; }
+}
+
+/* The supplied logo has a black background; blend it into the dark header. */
+.home-page .logo { mix-blend-mode: screen; }

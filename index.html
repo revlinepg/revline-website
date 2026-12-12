@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -131,7 +132,7 @@
     }
   </script>
 </head>
-<body>
+<body class="home-page">
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Revline Performance Garage home">
       <img src="logo.png" alt="Revline Performance Garage" class="logo" />
@@ -150,7 +151,7 @@
 
   <nav class="site-nav" aria-label="Primary navigation">
     <ul>
-      <li><a class="active" href="index.html">Home</a></li>
+      <li><a class="active" aria-current="page" href="index.html">Home</a></li>
       <li><a href="services.html">Services</a></li>
       <li><a href="about.html">Gallery &amp; Reviews</a></li>
       <li><a href="shop.html">Shop</a></li>
@@ -161,12 +162,11 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Denver auto repair &amp; performance</p>
+        <p class="eyebrow"><span class="hero-kicker-dot" aria-hidden="true"></span> Independent garage · Denver, CO</p>
         <h1>Denver auto repair.<br /><span>Built for more.</span></h1>
         <p class="hero-intro">
-          Revline Performance Garage is a Denver automotive repair shop for everyday
-          maintenance, diagnostics, mechanical repairs, and performance builds—backed
-          by clear communication and more than nine years of experience.
+          From everyday maintenance and diagnostics to mechanical repairs and performance builds.
+          Real experience, quality workmanship, and clear communication—every step of the way.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="contact.html">Request an Appointment</a>
@@ -184,7 +184,7 @@
       </div>
 
       <div class="hero-media">
-        <img src="evo.jpg" alt="Performance vehicle serviced by Revline Performance Garage" />
+        <img src="evo.jpg" alt="Performance vehicle serviced by Revline Performance Garage" fetchpriority="high" width="1290" height="953" />
         <div class="hero-badge">
           <i class="fas fa-gauge-high" aria-hidden="true"></i>
           <span>Maintenance to performance</span>
@@ -214,6 +214,14 @@
           <p>Technical training backed by real-world automotive experience.</p>
         </div>
       </div>
+      <a class="credential home-review-proof" href="about.html#reviews-title">
+        <span class="credential-icon" aria-hidden="true"><i class="fab fa-google"></i></span>
+        <div>
+          <p class="credential-label">Real customer feedback</p>
+          <h2>Google reviews</h2>
+          <p>Read what our customers say <i class="fas fa-arrow-right" aria-hidden="true"></i></p>
+        </div>
+      </a>
     </section>
 
     <section class="section local-intro" aria-labelledby="denver-shop-title">
