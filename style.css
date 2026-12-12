@@ -3903,3 +3903,22 @@ body:not(.home-page) {
 body:not(.home-page) .logo { mix-blend-mode: screen; }
 body:not(.home-page) .eyebrow { color: #ff4b50; }
 .page-hero::before, .legal-hero::before { top: clamp(16px, 3vw, 36px); }
+
+/* Keep the weave visible at the edge, then dissolve it into the panel. */
+body:is(.home-page, :not(.home-page)) :is(.page-hero, .legal-hero, .shop-category, .service-detail,
+         .contact-card, .tint-coverage-grid article, .vinyl-hero-copy,
+         .service-card)::before {
+  width: clamp(96px, 14vw, 154px);
+  height: 78px;
+  clip-path: none;
+  border-radius: 0 12px 0 0;
+  background-color: transparent;
+  background-image: var(--carbon-cells),
+    repeating-linear-gradient(135deg, transparent 0 3px, #b6b3b809 3px 4px);
+  mask-image: radial-gradient(ellipse at 100% 0%, #0008, #0003 40%, transparent 73%);
+}
+body.home-page .hero-media::before {
+  background: var(--carbon-cells),
+    repeating-linear-gradient(135deg, transparent 0 3px, #b6b3b812 3px 4px);
+  mask-image: radial-gradient(ellipse at 0% 0%, #0009, transparent 52%);
+}
