@@ -3818,3 +3818,33 @@ button {
 /* Appointment request status: keep the live region available without an empty box. */
 .contact-status:empty { margin: 0; padding: 0; border: 0; }
 #contact-form[aria-busy="true"] button[type="submit"] { cursor: wait; opacity: 0.72; }
+
+/* Optional analytics is a non-blocking, responsive notice. */
+.analytics-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: #171719;
+  border-bottom: 1px solid #36363c;
+  color: #eee;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+.analytics-choice p { margin: 0; flex: 1 1 280px; }
+.analytics-choice a { color: #fff; text-decoration: underline; }
+.analytics-choice-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.analytics-choice-actions button {
+  border: 1px solid #a3a3a8;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  padding: 9px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.analytics-choice-actions button:hover,
+.analytics-choice-actions button:focus-visible { background: #333338; outline: 2px solid #fff; outline-offset: 2px; }

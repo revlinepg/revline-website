@@ -36,10 +36,117 @@
     }
   }
 
-  function track(name) {
-    if (!production) return;
+  // Standard Google Analytics 4 provides free custom-event reporting.
+  // Load Google only after a visitor opts in; Vercel pageviews remain independent.
+  const GA_ID = "G-6TQ63SNLS8";
+  const CONSENT_KEY = "revline-analytics-consent-v1";
+  const eventNames = {
+    "Call Click": "call_click",
+    "Text Click": "text_click",
+    "Booking Click": "booking_click",
+    "Appointment Request Submitted": "appointment_request_submitted"
+  };
+  let consent = null;
+  let googleStarted = false;
+  let googleConfigured = false;
+  try { consent = localStorage.getItem(CONSENT_KEY); } catch {}
+
+  function pageContext() {
+    let referrer = "";
     try {
-      window.va("event", { name, data: { page, landing } });
+      if (document.referrer) {
+        const url = new URL(document.referrer);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          referrer = url.origin + (url.hostname === location.hostname && pages.has(url.pathname) ? url.pathname : "/");
+        }
+      }
+    } catch {}
+    return {
+      page_location: location.origin + (page === "other" ? "/other" : page),
+      page_referrer: referrer,
+      revline_landing_page: landing,
+      revline_current_page: page
+    };
+  }
+
+  function startGoogleAnalytics() {
+    if (!production || consent !== "granted" || googleStarted) return;
+    googleStarted = true;
+    window["ga-disable-" + GA_ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", googleConfigured ? "update" : "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+    if (!googleConfigured) {
+      googleConfigured = true;
+      window.gtag("js", new Date());
+      window.gtag("config", GA_ID, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_flags: "SameSite=Lax;Secure",
+        ...pageContext()
+      });
+      const googleTag = document.createElement("script");
+      googleTag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+      googleTag.async = true;
+      document.head.appendChild(googleTag);
+    }
+    window.gtag("event", "page_view", pageContext());
+  }
+
+  function setConsent(choice) {
+    consent = choice;
+    try { localStorage.setItem(CONSENT_KEY, choice); } catch {}
+    if (choice === "granted") {
+      startGoogleAnalytics();
+    } else {
+      window["ga-disable-" + GA_ID] = true;
+      if (googleConfigured) window.gtag("consent", "update", { analytics_storage: "denied" });
+      googleStarted = false;
+      // Clear Google Analytics cookies on this website after withdrawal.
+      for (const name of ["_ga", "_ga_" + GA_ID.slice(2)]) {
+        for (const domain of ["", ";domain=" + location.hostname, ";domain=.revlinepg.com"]) {
+          document.cookie = name + "=;Max-Age=0;path=/" + domain;
+        }
+      }
+    }
+  }
+
+  function showAnalyticsPreferences() {
+    if (!production || document.querySelector("#revline-analytics-choice")) return;
+    const prompt = document.createElement("aside");
+    prompt.id = "revline-analytics-choice";
+    prompt.className = "analytics-choice";
+    prompt.setAttribute("aria-label", "Optional website analytics");
+    prompt.innerHTML = '<p><strong>Optional analytics</strong><br>Help us understand how visitors find Revline and request service. We use Google Analytics only with your permission, and never send appointment details. <a href="privacy.html">Privacy Policy</a></p><div class="analytics-choice-actions"><button type="button" data-consent="denied">Decline</button><button type="button" data-consent="granted">Allow analytics</button></div>';
+    prompt.addEventListener("click", function (event) {
+      const button = event.target.closest("button[data-consent]");
+      if (!button) return;
+      setConsent(button.dataset.consent);
+      prompt.remove();
+    });
+    document.body.prepend(prompt);
+  }
+
+  if (production) {
+    if (consent === "granted") startGoogleAnalytics();
+    else if (consent !== "denied") showAnalyticsPreferences();
+    document.querySelector("[data-analytics-preferences]")?.addEventListener("click", function () {
+      showAnalyticsPreferences();
+      document.querySelector("#revline-analytics-choice")?.scrollIntoView({ behavior: "auto", block: "start" });
+      document.querySelector("#revline-analytics-choice button")?.focus();
+    });
+  }
+
+  function track(name) {
+    if (!production || consent !== "granted" || !googleStarted || !eventNames[name]) return;
+    try {
+      window.gtag("event", eventNames[name], pageContext());
     } catch {
       // Analytics must never prevent a visitor from contacting the shop.
     }
