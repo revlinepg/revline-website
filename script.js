@@ -1,12 +1,106 @@
-if (location.hostname === "www.revlinepg.com" && !document.querySelector('script[src="/_vercel/insights/script.js"]')) {
-  const analytics = document.createElement("script");
-  analytics.src = "/_vercel/insights/script.js";
-  analytics.defer = true;
-  document.head.appendChild(analytics);
-}
+(function () {
+  "use strict";
+
+  // Use the existing Vercel Web Analytics script and its documented queue.
+  const production = ["www.revlinepg.com", "revlinepg.com", "revline-website.vercel.app"].includes(location.hostname);
+  const pages = new Set(["/", "/index.html", "/contact.html", "/services.html", "/about.html", "/shop.html", "/tint.html", "/vinyl.html", "/privacy.html", "/terms.html"]);
+  function safePage(path) {
+    return pages.has(path) ? (path === "/index.html" ? "/" : path) : "other";
+  }
+  const page = safePage(location.pathname);
+  let landing = page;
+  try {
+    const past = sessionStorage.getItem("revline-landing-page");
+    landing = past === "other" ? past : (past && pages.has(past) ? safePage(past) : page);
+    sessionStorage.setItem("revline-landing-page", landing);
+  } catch {
+    // The current page remains available when storage is blocked.
+  }
+
+  if (production) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va("beforeSend", function (event) {
+      // The existing pageview script also sees URLs. Never forward query strings
+      // or fragments (which could contain customer-provided information).
+      const url = new URL(event.url, location.origin);
+      url.pathname = page === "other" ? "/other" : page;
+      url.search = "";
+      url.hash = "";
+      return { ...event, url: url.href };
+    });
+    if (!document.querySelector('script[src="/_vercel/insights/script.js"]')) {
+      const analytics = document.createElement("script");
+      analytics.src = "/_vercel/insights/script.js";
+      analytics.defer = true;
+      document.head.appendChild(analytics);
+    }
+  }
+
+  function track(name) {
+    if (!production) return;
+    try {
+      window.va("event", { name, data: { page, landing } });
+    } catch {
+      // Analytics must never prevent a visitor from contacting the shop.
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest?.("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (/^tel:/i.test(href)) track("Call Click");
+    else if (/^sms:/i.test(href)) track("Text Click");
+    else if (/^(?:\/)?contact\.html(?:[?#]|$)|^#contact-form$/i.test(href) &&
+      (link.matches(".header-book, .mobile-contact-book") ||
+        /(?:request|book|schedule)\s+(?:an?\s+)?(?:appointment|service)/i.test(link.textContent))) {
+      track("Booking Click");
+    }
+  }, true);
+
+  const form = document.querySelector("#contact-form");
+  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector("#contact-status");
+  let pending = false;
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (pending) return;
+    pending = true;
+    const data = new FormData(form);
+    button.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    status.className = "tint-form-status contact-status";
+    status.textContent = "Sending your request…";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" }
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error("Request not confirmed");
+      form.reset();
+      status.className = "tint-form-status contact-status is-success";
+      status.textContent = "Your request was received. We will follow up to confirm availability; your appointment is not yet booked.";
+      track("Appointment Request Submitted");
+    } catch {
+      status.className = "tint-form-status contact-status is-error";
+      status.textContent = "We could not confirm receipt of your request. Your details are still here. Please try again or call 720-800-1542.";
+    } finally {
+      pending = false;
+      button.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
+  });
+})();
 
 (function () {
   "use strict";
+
+  // Legal pages use the shared conversion tracker without loading the chat UI.
+  if (document.currentScript?.hasAttribute("data-no-chat")) return;
 
   const STORAGE_KEY = "revline-ask-rpg-v1";
   const SESSION_KEY = "revline-ask-rpg-session";
