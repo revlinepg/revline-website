@@ -193,14 +193,20 @@
   background: var(--carbon-cells), var(--carbon-weave);
   mask-image: linear-gradient(108deg,#000b,transparent 24%);
 }
-.home-page .services-overview { position: relative; }
-.home-page .services-overview::before {
+.home-page .service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.home-page .service-card::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 15px;
-  border-top: 1px solid #887962;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: 84px;
+  height: 48px;
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
   background: var(--carbon-cells), var(--carbon-weave);
-  mask-image: linear-gradient(90deg,transparent,#000b 18%,#000 50%,#000b 82%,transparent);
+  mask-image: linear-gradient(225deg, #000b, transparent 82%);
   pointer-events: none;
 }
