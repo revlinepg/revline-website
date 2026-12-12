@@ -44,7 +44,8 @@
     "Call Click": "call_click",
     "Text Click": "text_click",
     "Booking Click": "booking_click",
-    "Appointment Request Submitted": "appointment_request_submitted"
+    "Appointment Request Submitted": "appointment_request_submitted",
+    "Callback Request Submitted": "callback_request_submitted"
   };
   let consent = null;
   let googleStarted = false;
@@ -122,7 +123,7 @@
     prompt.id = "revline-analytics-choice";
     prompt.className = "analytics-choice";
     prompt.setAttribute("aria-label", "Optional website analytics");
-    prompt.innerHTML = '<p><strong>Optional analytics</strong><br>Help us understand how visitors find Revline and request service. We use Google Analytics only with your permission, and never send appointment details. <a href="privacy.html">Privacy Policy</a></p><div class="analytics-choice-actions"><button type="button" data-consent="denied">Decline</button><button type="button" data-consent="granted">Allow analytics</button></div>';
+    prompt.innerHTML = '<p><strong>Optional analytics</strong><br>Help us understand how visitors find Revline and request service. We use Google Analytics only with your permission, and never send contact or appointment details. <a href="privacy.html">Privacy Policy</a></p><div class="analytics-choice-actions"><button type="button" data-consent="denied">Decline</button><button type="button" data-consent="granted">Allow analytics</button></div>';
     prompt.addEventListener("click", function (event) {
       const button = event.target.closest("button[data-consent]");
       if (!button) return;
@@ -164,42 +165,72 @@
     }
   }, true);
 
-  const form = document.querySelector("#contact-form");
-  if (!form) return;
-  const button = form.querySelector('button[type="submit"]');
-  const status = form.querySelector("#contact-status");
-  let pending = false;
+  function bindRequestForm(selector, statusSelector, eventName, successMessage, prepareData) {
+    const form = document.querySelector(selector);
+    if (!form) return;
+    const button = form.querySelector('button[type="submit"]');
+    const status = form.querySelector(statusSelector);
+    let pending = false;
 
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    if (pending) return;
-    pending = true;
-    const data = new FormData(form);
-    button.disabled = true;
-    form.setAttribute("aria-busy", "true");
-    status.className = "tint-form-status contact-status";
-    status.textContent = "Sending your request…";
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" }
-      });
-      const result = await response.json();
-      if (!response.ok || result.ok !== true) throw new Error("Request not confirmed");
-      form.reset();
-      status.className = "tint-form-status contact-status is-success";
-      status.textContent = "Your request was received. We will follow up to confirm availability; your appointment is not yet booked.";
-      track("Appointment Request Submitted");
-    } catch {
-      status.className = "tint-form-status contact-status is-error";
-      status.textContent = "We could not confirm receipt of your request. Your details are still here. Please try again or call 720-800-1542.";
-    } finally {
-      pending = false;
-      button.disabled = false;
-      form.removeAttribute("aria-busy");
-    }
-  });
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (pending) return;
+      const data = new FormData(form);
+      if (prepareData && !prepareData(form, data)) return;
+      pending = true;
+      button.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      status.className = "tint-form-status contact-status";
+      status.textContent = "Sending your request…";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" }
+        });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) throw new Error("Request not confirmed");
+        form.reset();
+        status.className = "tint-form-status contact-status is-success";
+        status.textContent = successMessage;
+        track(eventName);
+      } catch {
+        status.className = "tint-form-status contact-status is-error";
+        status.textContent = "We could not confirm receipt of your request. Your details are still here. Please try again or call 720-800-1542.";
+      } finally {
+        pending = false;
+        button.disabled = false;
+        form.removeAttribute("aria-busy");
+      }
+    });
+  }
+
+  bindRequestForm("#contact-form", "#contact-status", "Appointment Request Submitted",
+    "Your request was received. We will follow up to confirm availability; your appointment is not yet booked.");
+
+  const callbackContact = document.querySelector("#callback-contact");
+  if (callbackContact) {
+    callbackContact.addEventListener("input", () => callbackContact.setCustomValidity(""));
+  }
+  bindRequestForm("#callback-form", "#callback-status", "Callback Request Submitted",
+    "Your callback request was received. Revline will contact you about your inquiry; no appointment has been booked.",
+    function (form, data) {
+      const contact = form.querySelector("#callback-contact");
+      const value = contact.value.trim();
+      const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const digits = value.replace(/\D/g, "");
+      const phone = /^[+()0-9.\s-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+      if (!email && !phone) {
+        contact.setCustomValidity("Please enter a valid phone number or email address.");
+        contact.reportValidity();
+        return false;
+      }
+      // Use Formspree's recognizable email/phone column rather than a combined field.
+      data.delete("contact");
+      data.set(email ? "email" : "phone", value);
+      return true;
+    });
+
 })();
 
 (function () {

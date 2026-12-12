@@ -3848,3 +3848,28 @@ button {
 }
 .analytics-choice-actions button:hover,
 .analytics-choice-actions button:focus-visible { background: #333338; outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Homepage callback: a non-intrusive second contact option. */
+.callback-hero-link { margin: 17px 0 0; font-size: .92rem; }
+.callback-hero-link .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.callback-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 76px);
+  padding: clamp(24px, 5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.callback-copy h2 { margin-bottom: 16px; }
+.callback-copy > p:not(.eyebrow) { color: var(--muted); line-height: 1.6; }
+.callback-copy .callback-assurance { color: var(--white); font-weight: 700; margin-bottom: 0; }
+.callback-assurance i { color: var(--red); margin-right: 6px; }
+.callback-form { scroll-margin-top: 100px; min-width: 0; }
+.callback-form input, .callback-form select { min-width: 0; }
+.callback-form button[type="submit"] { min-height: 48px; }
+.callback-form[aria-busy="true"] button[type="submit"] { cursor: wait; opacity: 0.72; }
+@media (max-width: 760px) {
+  .callback-panel { grid-template-columns: minmax(0, 1fr); }
+}

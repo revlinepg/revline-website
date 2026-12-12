@@ -175,6 +175,7 @@
             Call 720-800-1542
           </a>
         </div>
+        <p class="callback-hero-link"><a class="text-link" href="#callback-form">Not ready to book? Request a callback <i class="fas fa-arrow-down" aria-hidden="true"></i></a></p>
         <div class="trust-row" aria-label="Business highlights">
           <span><strong>9+</strong> Years Experience</span>
           <span><strong>Quality</strong> Parts &amp; Workmanship</span>
@@ -304,6 +305,41 @@
           <span>Pre-Purchase Vehicle Inspections</span>
         </div>
       </details>
+    </section>
+
+    <section class="section callback-section" aria-labelledby="callback-title">
+      <div class="callback-panel">
+        <div class="callback-copy">
+          <p class="eyebrow">Let's talk first</p>
+          <h2 id="callback-title">Questions before you book?</h2>
+          <p>Tell us how to reach you. Whether you're comparing options, checking pricing, or just need advice, we'll help you figure out your next step.</p>
+          <p class="callback-assurance"><i class="fas fa-check-circle" aria-hidden="true"></i> No appointment required.</p>
+        </div>
+        <form id="callback-form" class="callback-form" action="https://formspree.io/f/meozjrrw" method="POST" aria-labelledby="callback-title">
+          <label for="callback-name">Your name</label>
+          <input id="callback-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+          <label for="callback-contact">Phone number or email</label>
+          <input id="callback-contact" name="contact" type="text" placeholder="720-555-0100 or you@example.com" aria-describedby="callback-contact-help" maxlength="150" required />
+          <p id="callback-contact-help" class="form-note">Just one way to reach you is enough.</p>
+          <label for="callback-service">Service you're interested in <span>(optional)</span></label>
+          <select id="callback-service" name="service">
+            <option value="">Select a service (optional)</option>
+            <option>Maintenance / oil change</option>
+            <option>Diagnostics / check engine light</option>
+            <option>Brakes / suspension / steering</option>
+            <option>Mechanical repair</option>
+            <option>Performance / custom work</option>
+            <option>Window tint / vinyl</option>
+            <option>Other / not sure</option>
+          </select>
+          <input type="hidden" name="_subject" value="New callback request from revlinepg.com" />
+          <input type="hidden" name="request_type" value="callback" />
+          <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit">Request a Callback</button>
+          <p id="callback-status" class="tint-form-status contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="form-note">By submitting, you ask Revline to contact you about your inquiry. This is not an appointment or marketing signup. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        </form>
+      </div>
     </section>
 
     <section class="section recent-work" aria-labelledby="work-title">
