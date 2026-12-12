@@ -177,3 +177,30 @@
 
 /* The supplied logo has a black background; blend it into the dark header. */
 .home-page .logo { mix-blend-mode: screen; }
+
+/* Champagne-edged graphite cells over a fine diagonal carbon weave. */
+.home-page {
+  --carbon-cells: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='21' viewBox='0 0 36 21'%3E%3Cpath d='M0 10.5 6 0h12l6 10.5-6 10.5H6Zm24 0h12' fill='none' stroke='%23cdbb9d' stroke-opacity='.38' stroke-width='.8'/%3E%3C/svg%3E");
+  --carbon-weave: repeating-linear-gradient(135deg,#222328 0 2px,#191a1e 2px 4px);
+}
+.home-page .hero-media::before {
+  display: block;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--carbon-cells), var(--carbon-weave);
+  mask-image: linear-gradient(108deg,#000b,transparent 24%);
+}
+.home-page .services-overview { position: relative; }
+.home-page .services-overview::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 15px;
+  border-top: 1px solid #887962;
+  background: var(--carbon-cells), var(--carbon-weave);
+  mask-image: linear-gradient(90deg,transparent,#000b 18%,#000 50%,#000b 82%,transparent);
+  pointer-events: none;
+}
