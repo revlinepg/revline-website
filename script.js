@@ -85,7 +85,7 @@
       googleConfigured = true;
       window.gtag("js", new Date());
       window.gtag("config", GA_ID, {
-        send_page_view: false,
+        send_page_view: true,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         cookie_flags: "SameSite=Lax;Secure",
@@ -96,7 +96,6 @@
       googleTag.async = true;
       document.head.appendChild(googleTag);
     }
-    window.gtag("event", "page_view", pageContext());
   }
 
   function setConsent(choice) {
