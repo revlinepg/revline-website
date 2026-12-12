@@ -3873,3 +3873,33 @@ button {
 @media (max-width: 760px) {
   .callback-panel { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Champagne-edged graphite cells over a fine diagonal carbon weave. */
+:root {
+  --carbon-cells: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='21' viewBox='0 0 36 21'%3E%3Cpath d='M0 10.5 6 0h12l6 10.5-6 10.5H6Zm24 0h12' fill='none' stroke='%23cdbb9d' stroke-opacity='.38' stroke-width='.8'/%3E%3C/svg%3E");
+  --carbon-weave: repeating-linear-gradient(135deg,#222328 0 2px,#191a1e 2px 4px);
+}
+:is(.page-hero, .legal-hero, .shop-category, .service-detail, .contact-card, .tint-coverage-grid article, .vinyl-hero-copy) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.page-hero, .legal-hero, .shop-category, .service-detail, .contact-card, .tint-coverage-grid article, .vinyl-hero-copy)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: 84px;
+  height: 48px;
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--carbon-cells), var(--carbon-weave);
+  mask-image: linear-gradient(225deg, #000b, transparent 82%);
+  pointer-events: none;
+}
+
+body:not(.home-page) {
+  background-color: #0b0c0e;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+body:not(.home-page) .logo { mix-blend-mode: screen; }
+body:not(.home-page) .eyebrow { color: #ff4b50; }
+.page-hero::before, .legal-hero::before { top: clamp(16px, 3vw, 36px); }
