@@ -155,8 +155,19 @@
   .home-page .hero { grid-template-columns: minmax(0,1fr); margin-top: 14px; }
   .home-page .hero-copy { padding: 25px 20px 21px; }
   .home-page .hero h1 { font-size: clamp(2.3rem,8.7vw,3.5rem); }
-  .home-page .hero-media { min-height: 0; aspect-ratio: 16/10; }
-  .home-page .hero-badge { left: auto; right: 10px; bottom: 10px; }
+  .home-page .hero-media {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .home-page .hero-badge {
+    left: auto;
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+  }
   .home-page .trust-row { margin-top: 20px; }
   .home-page .credentials { grid-template-columns: minmax(0,1fr); gap: 8px; }
   .home-page .credential { grid-template-columns: auto minmax(0,1fr); padding: 12px; }
