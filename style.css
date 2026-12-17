@@ -3151,6 +3151,26 @@ button {
     font-size: 0.72rem;
   }
 
+  .site-nav ul {
+    min-height: 0;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 0 4px;
+    padding: 0 4px;
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 0;
+    font-size: clamp(0.7rem, 2.7vw, 0.85rem);
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+
   main {
     width: min(100% - 28px, var(--max-width));
   }
@@ -3793,6 +3813,20 @@ button {
   *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 374px) {
+  .site-nav ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0;
+  }
+
+  .site-nav a {
+    height: 100%;
+    white-space: normal;
   }
 }
 

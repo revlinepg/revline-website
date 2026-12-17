@@ -15,8 +15,10 @@
   background: rgba(11,12,14,.96);
   border-color: var(--home-border);
 }
-.home-page .site-nav ul { min-height: 44px; gap: clamp(18px,5vw,62px); }
-.home-page .site-nav a { padding: 11px 0; font-size: .88rem; }
+@media (min-width: 641px) {
+  .home-page .site-nav ul { min-height: 44px; gap: clamp(18px,5vw,62px); }
+  .home-page .site-nav a { padding: 11px 0; font-size: .88rem; }
+}
 .home-page .button { border-radius: 7px; font-size: .9rem; }
 .home-page .button-primary { background: #c90a15; }
 .home-page .button-primary:hover { background: #e50914; }
@@ -145,13 +147,15 @@
   .home-page .credential { padding: 13px; grid-template-columns: 1fr; gap: 8px; }
   .home-page .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+@media (min-width: 641px) and (max-width: 700px) {
+  .home-page .site-nav ul { gap: clamp(8px,3.2vw,24px); min-height: 44px; }
+  .home-page .site-nav a { font-size: clamp(.68rem,2.5vw,.85rem); padding: 11px 0; }
+}
 @media (max-width: 700px) {
   .home-page main, .home-page .site-header { width: calc(100% - 28px); }
   .home-page .site-header { min-height: 66px; gap: 10px; }
   .home-page .logo { width: 150px; }
   .home-page .header-actions { gap: 7px; }
-  .home-page .site-nav ul { gap: clamp(8px,3.2vw,24px); min-height: 44px; }
-  .home-page .site-nav a { font-size: clamp(.68rem,2.5vw,.85rem); padding: 11px 0; }
   .home-page .hero { grid-template-columns: minmax(0,1fr); margin-top: 14px; }
   .home-page .hero-copy { padding: 25px 20px 21px; }
   .home-page .hero h1 { font-size: clamp(2.3rem,8.7vw,3.5rem); }
@@ -180,7 +184,6 @@
 @media (max-width: 370px) {
   .home-page .hero-actions .button { width: 100%; }
   .home-page .hero-copy { padding-inline: 16px; }
-  .home-page .site-nav ul { gap: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-page .home-review-proof { transition: none; }
