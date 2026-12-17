@@ -3826,7 +3826,6 @@ button {
 
   .site-nav a {
     height: 100%;
-    padding-inline: 2px;
     white-space: normal;
   }
 }
